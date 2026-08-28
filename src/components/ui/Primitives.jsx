@@ -1,97 +1,91 @@
 import React from 'react'
+import { formatPoints } from '../../lib/format'
 
-export function Card({ children, className = '', as = 'div', ...rest }) {
-  const Tag = as
-  return (
-    <Tag className={`card p-4 ${className}`} {...rest}>
-      {children}
-    </Tag>
-  )
-}
-
-export function Panel({ children, className = '', as = 'div', ...rest }) {
-  const Tag = as
-  return (
-    <Tag className={`card-flat p-3 ${className}`} {...rest}>
-      {children}
-    </Tag>
-  )
-}
+export const Card = ({ children, className = '', ...rest }) => <div className={`card p-4 ${className}`} {...rest}>{children}</div>
+export const Soft = ({ children, className = '', ...rest }) => <div className={`card-soft p-3 ${className}`} {...rest}>{children}</div>
 
 export function SectionLabel({ icon: Icon, children, action }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-1">
-      <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">
-        {Icon && <Icon className="h-3.5 w-3.5 text-accent" />}
-        {children}
-      </h2>
+    <div className="mb-2 flex items-center justify-between gap-2">
+      <span className="section-label">{Icon && <Icon className="h-3.5 w-3.5 text-accent" />}{children}</span>
       {action}
     </div>
   )
 }
 
-export function StatTile({ label, value, sublabel, accent = false }) {
+export function StatTile({ label, value, sub, accent = false, className = '' }) {
   return (
-    <div className={`card-flat px-3 py-3 text-left ${accent ? 'border-accent/30' : ''}`}>
-      <p className="text-[10px] uppercase tracking-wider text-text-muted">{label}</p>
-      <p className={`number-display mt-1 text-xl font-bold leading-none ${accent ? 'text-accent' : 'text-text-primary'}`}>
-        {value}
-      </p>
-      {sublabel && (
-        <p className="mt-1 truncate text-[11px] text-text-muted">{sublabel}</p>
-      )}
+    <div className={`card-soft p-3 ${className}`}>
+      <p className="text-[11px] font-medium uppercase tracking-wider text-text-muted">{label}</p>
+      <p className={`num mt-1 text-xl font-bold leading-none ${accent ? 'text-accent' : 'text-text-primary'}`}>{value}</p>
+      {sub && <p className="mt-1 text-[11px] text-text-muted">{sub}</p>}
     </div>
   )
 }
 
-export function PlayerAvatar({ player, size = 'md', winner = false }) {
-  const sizeClass = {
-    sm: 'h-8 w-8 text-xs',
-    md: 'h-10 w-10 text-sm',
-    lg: 'h-14 w-14 text-base',
-    xl: 'h-16 w-16 text-lg',
-  }[size]
-  return (
-    <div
-      className={`flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-md ${sizeClass} ${winner ? 'ring-2 ring-accent ring-offset-2 ring-offset-bg-card' : ''}`}
-      style={{ backgroundColor: player?.color || '#525252' }}
-    >
-      {player?.name?.charAt(0) || '?'}
-    </div>
-  )
-}
+export const PlayerDot = ({ player, size = 10 }) => (
+  <span className="inline-block shrink-0 rounded-full" style={{ width: size, height: size, background: player?.color || '#888', boxShadow: `0 0 0 2px ${player?.color || '#888'}33` }} />
+)
 
-export function PlayerDot({ player, size = 10 }) {
+export function PlayerAvatar({ player, size = 40, winner = false }) {
+  const initial = (player?.name || '?').charAt(0).toUpperCase()
   return (
     <span
-      className="inline-block shrink-0 rounded-full"
-      style={{ width: size, height: size, backgroundColor: player?.color || '#525252' }}
-    />
+      className="font-display inline-flex shrink-0 items-center justify-center rounded-full font-bold text-white"
+      style={{ width: size, height: size, fontSize: size * 0.42, background: player?.color || '#666', boxShadow: winner ? `0 0 0 3px #0b0a09, 0 0 0 5px ${player?.color}` : 'none' }}
+    >{initial}</span>
   )
 }
 
-export function Loader({ label = 'Laster…' }) {
+export function FormStrip({ form, size = 10 }) {
+  const cls = { win: 'pip-win', loss: 'pip-loss', draw: 'pip-draw' }
+  const pad = Array.from({ length: Math.max(0, 5 - form.length) })
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 text-text-muted">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-border-light border-t-accent" />
-      <p className="text-sm">{label}</p>
-    </div>
+    <span className="inline-flex items-center gap-1" title="Form, nyeste til høyre">
+      {pad.map((_, i) => <span key={`e${i}`} className="pip pip-empty" style={{ width: size, height: size }} />)}
+      {[...form].reverse().map((f) => <span key={f.id} className={`pip ${cls[f.outcome] || 'pip-empty'}`} style={{ width: size, height: size }} />)}
+    </span>
   )
 }
+
+export function Points({ value, className = '' }) {
+  return <span className={`num ${className}`}>{formatPoints(value)}</span>
+}
+
+export const Loader = ({ label = 'Laster…' }) => (
+  <div className="flex flex-col items-center justify-center gap-3 py-24 text-text-muted">
+    <span className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-accent" />
+    <span className="text-sm">{label}</span>
+  </div>
+)
 
 export function EmptyState({ icon: Icon, title, description, action }) {
   return (
-    <div className="card flex flex-col items-center justify-center px-6 py-10 text-center">
-      {Icon && (
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-bg-soft">
-          <Icon className="h-6 w-6 text-text-muted" />
-        </div>
-      )}
-      <p className="text-base font-semibold text-text-primary">{title}</p>
-      {description && (
-        <p className="mt-1 max-w-xs text-sm text-text-muted">{description}</p>
-      )}
+    <div className="card-soft flex flex-col items-center px-5 py-10 text-center">
+      {Icon && <Icon className="mb-3 h-8 w-8 text-text-muted" />}
+      <p className="text-sm font-semibold text-text-primary">{title}</p>
+      {description && <p className="mt-1 max-w-xs text-xs text-text-muted">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
+    </div>
+  )
+}
+
+export function Segmented({ options, value, onChange, className = '' }) {
+  return (
+    <div className={`seg ${className}`}>
+      {options.map((o) => (
+        <button key={o.value} type="button" className="seg-btn" data-active={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>
+      ))}
+    </div>
+  )
+}
+
+export function Stepper({ value, onChange, min = 0, max = 20, label }) {
+  return (
+    <div className="flex items-center gap-2">
+      <button type="button" className="btn btn-ghost h-10 w-10 !min-h-0 !p-0" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Færre ${label || ''}`}>−</button>
+      <span className="num w-8 text-center text-lg font-bold">{value}</span>
+      <button type="button" className="btn btn-ghost h-10 w-10 !min-h-0 !p-0" onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Flere ${label || ''}`}>+</button>
     </div>
   )
 }
