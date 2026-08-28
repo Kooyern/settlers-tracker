@@ -6,3 +6,4 @@
 - 2026-08-28: Tailwind v4 legger utilities i `@layer utilities`. Egen CSS UTENFOR lag (f.eks. `* { margin:0 }`, `.input { padding }`) vinner over alle utilities uansett rekkefølge → `space-y-4`/`pl-10` «virket ikke». Fiks: all egen CSS i `@layer base` / `@layer components`.
 - 2026-08-28: Stian ville «tilbakestille» = ny sesong på 0–0, IKKE slette historikk. Løst med sesonger i Firestore `settings/seasons` (start/end/baseline). Sesong 1 = alt før 2026-08-28 med notatblokk-baseline 36/35.
 - 2026-08-28: Deploy-vei for Settlers er Vercel fra GitHub master, men global regel = aldri git push. Alternativ: `vercel --prod` direkte fra soppenserver (krever `vercel login` av Stian). Avklares i BLOCKED.md.
+- 2026-08-28: Deploy: Stian ga eksplisitt «push til github du» → pushet, Vercel live etter ~1 min. Unntak fra push-regelen gjelder KUN når han sier det i øyeblikket.
