@@ -7,3 +7,4 @@
 - 2026-08-28: Stian ville «tilbakestille» = ny sesong på 0–0, IKKE slette historikk. Løst med sesonger i Firestore `settings/seasons` (start/end/baseline). Sesong 1 = alt før 2026-08-28 med notatblokk-baseline 36/35.
 - 2026-08-28: Deploy-vei for Settlers er Vercel fra GitHub master, men global regel = aldri git push. Alternativ: `vercel --prod` direkte fra soppenserver (krever `vercel login` av Stian). Avklares i BLOCKED.md.
 - 2026-08-28: Deploy: Stian ga eksplisitt «push til github du» → pushet, Vercel live etter ~1 min. Unntak fra push-regelen gjelder KUN når han sier det i øyeblikket.
+- 2026-08-28: Sesonggrense må settes ETTER siste gamle kamp, ikke «i dag»: Stian registrerte kveldens kamp med gårsdagens dato (27.08) → havnet i Sesong 1. Flyttet grensen til 27.08 i Firestore + DEFAULT_SEASONS. Sesongvelger viser hvor en kamp havnet (kampdetalj viser sesongnavn).

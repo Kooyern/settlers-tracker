@@ -11,8 +11,8 @@ export const ZERO = { player1: 0, player2: 0 }
 
 // Seasons: matches are assigned by date. `start` inclusive, `end` exclusive (ISO date or null).
 export const DEFAULT_SEASONS = [
-  { id: 's1', name: 'Sesong 1', start: null, end: '2026-08-28', baseline: HISTORICAL_POINTS },
-  { id: 's2', name: 'Sesong 2', start: '2026-08-28', end: null, baseline: ZERO },
+  { id: 's1', name: 'Sesong 1', start: null, end: '2026-08-27', baseline: HISTORICAL_POINTS },
+  { id: 's2', name: 'Sesong 2', start: '2026-08-27', end: null, baseline: ZERO },
 ]
 
 export function seasonOf(match, seasons = DEFAULT_SEASONS) {

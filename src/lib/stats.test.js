@@ -78,8 +78,8 @@ describe('streaks & timeline', () => {
     expect(seasonStandings(ms)[0].player1.points).toBe(4)
   })
   it('seasons split by date; active season starts at 0-0', () => {
-    const old = win('player1', '2026-08-26T19:00:00.000Z')
-    const fresh = win('player2', '2026-08-28T19:00:00.000Z')
+    const old = win('player1', '2026-08-25T19:00:00.000Z')
+    const fresh = win('player2', '2026-08-27T19:00:00.000Z')
     expect(seasonOf(old).id).toBe('s1')
     expect(seasonOf(fresh).id).toBe('s2')
     const s2 = activeSeason(DEFAULT_SEASONS)
