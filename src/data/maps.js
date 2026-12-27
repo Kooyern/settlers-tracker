@@ -236,6 +236,58 @@ const COMMUNITY_MAP_NAMES = [
   'z-K-6 Wirbel',
 ]
 
+// Egne genererte 6-spillerkart (nov 2026). Navn = filnavn i spillet, derfor uten æøå.
+const GENERATED_MAP_NAMES = [
+  // Runde 1
+  'Sekskanten',
+  'Tvillingelva',
+  'Kloverenga',
+  'Midtsjoen',
+  'Fjellpasset',
+  'Skjaergarden',
+  'Myrlandet',
+  'Orkenvind',
+  'Vulkanringen',
+  'Stjernen',
+  'Treklover',
+  'Elvedelta',
+  'Hoysletta',
+  'Ringveien',
+  'Tvekamp',
+  'Gullfeber',
+  'Nordlys',
+  'Labyrinten',
+  'Storhavet',
+  'Soppens Rike',
+  // Runde 2 (tilfeldige)
+  'Ulvedalen',
+  'Trollskogen',
+  'Draugvika',
+  'Blodmyra',
+  'Jotunheim',
+  'Saltholmene',
+  'Glohaugen',
+  'Sandstormen',
+  'Frostnatt',
+  'Tusenvann',
+  'Villmarka',
+  'Ravnekloa',
+  'Svartsjoen',
+  'Tvillingrikene',
+  'Hoyfjellet',
+  'Huldreheimen',
+  'Nokkentjern',
+  'Gullgraverne',
+  'Elvemotet',
+  'Verdens Ende',
+]
+
+const SOURCES = {
+  Original: 'Settlers 10th Anniversary',
+  'Community Pack': 'Community Map Pack',
+  Generert: 'Egne genererte kart',
+}
+
 export const normalizeMapName = (name = '') =>
   name
     .toLowerCase()
@@ -252,7 +304,7 @@ const toMap = (name, category, index) => ({
   id: `${category.toLowerCase().replace(/\s+/g, '-')}-${slugifyMapName(name) || index}`,
   name,
   category,
-  source: category === 'Original' ? 'Settlers 10th Anniversary' : 'Community Map Pack',
+  source: SOURCES[category],
   createdBySeed: true,
   sortName: normalizeMapName(name),
 })
@@ -260,6 +312,7 @@ const toMap = (name, category, index) => ({
 export const DEFAULT_MAPS = [
   ...CORE_MAP_NAMES.map((name, index) => toMap(name, 'Original', index)),
   ...COMMUNITY_MAP_NAMES.map((name, index) => toMap(name, 'Community Pack', index)),
+  ...GENERATED_MAP_NAMES.map((name, index) => toMap(name, 'Generert', index)),
 ]
 
 export const MAPS = DEFAULT_MAPS
