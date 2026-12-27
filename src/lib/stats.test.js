@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   matchPoints, playerStats, pointsTimeline, currentStreak, longestStreak,
-  validAiKills, monthlyBreakdown, seasonStandings, HISTORICAL_POINTS, nextMilestone, seasonOf, matchesInSeason, DEFAULT_SEASONS, activeSeason,
+  validAiKills, monthlyBreakdown, seasonStandings, HISTORICAL_POINTS, nextMilestone, seasonOf, matchesInSeason, DEFAULT_SEASONS, activeSeason, pointsFor,
 } from './stats'
 
 const win = (winnerId, date, extra = {}) => ({
@@ -40,6 +40,32 @@ describe('matchPoints', () => {
     })
     expect(validAiKills(m, 'player1')).toBe(1)
     expect(matchPoints(m, 'player1')).toBe(1.5)
+  })
+})
+
+describe('handicap from season 2 (player1 = Stian, player2 = Espen)', () => {
+  const kills = [{ playerId: 'player1', aiEliminations: 2, aiDeaths: 0 }, { playerId: 'player2', aiEliminations: 2, aiDeaths: 1 }]
+  it('win: Stian 1, Espen 1.5', () => {
+    expect(matchPoints(win('player1', '2026-09-01'), 'player1')).toBe(1)
+    expect(matchPoints(win('player2', '2026-09-01'), 'player2')).toBe(1.5)
+    expect(matchPoints(win('player2', '2026-09-01'), 'player1')).toBe(0)
+  })
+  it('AI kill: Stian 0.5, Espen 1; AI death still -1', () => {
+    const m = win('player2', '2026-09-01', { players: kills })
+    expect(matchPoints(m, 'player1')).toBe(1) // 2 * 0.5
+    expect(matchPoints(m, 'player2')).toBe(2.5) // 1.5 + 2 * 1 - 1
+  })
+  it('draw is still 0.5 each', () => {
+    expect(matchPoints(draw('2026-09-01'), 'player1')).toBe(0.5)
+    expect(matchPoints(draw('2026-09-01'), 'player2')).toBe(0.5)
+  })
+  it('applies from the first day of season 2, never to season 1', () => {
+    expect(matchPoints(win('player2', '2026-08-26T19:00:00.000Z'), 'player2')).toBe(1)
+    expect(matchPoints(win('player2', '2026-08-27T19:00:00.000Z'), 'player2')).toBe(1.5)
+  })
+  it('pointsFor exposes the rates for display', () => {
+    expect(pointsFor('player2', '2026-09-01')).toMatchObject({ win: 1.5, aiKill: 1 })
+    expect(pointsFor('player1', '2026-09-01')).toMatchObject({ win: 1, aiKill: 0.5 })
   })
 })
 

@@ -6,6 +6,7 @@ Privat hobbyapp: Stian vs Espen i Settlers 10th Anniversary. Mål: **oversikt ov
 - Live: https://settlers-tracker.vercel.app (Vercel). Deploy-vei: se BLOCKED.md.
 - `firebase.json` / `firestore.rules` er untracked — ikke rør uten beskjed.
 - Poenglogikk og all statistikk = `src/lib/stats.js` (ren, testet med `npm test`). Rør aldri poengregler uten å oppdatere testene.
+- Handicap fra sesong 2 (27.08.2026): Espen 1,5 per seier og 1 per AI-drap; Stian 1 og 0,5. Styres av `HANDICAP` i stats.js og gjelder også senere sesonger til den endres.
 - Sesonger ligger i Firestore `settings/seasons` (`{list:[{id,name,start,end,baseline}]}`). Aktiv sesong = den uten `end`. «Start ny sesong» i innstillinger.
 - Datamodell for `matches` er uendret fra v1 (se stats.js-toppen). `duration: 0` = ukjent.
 - Ruting: hash (`#/matches` osv.) via `src/lib/router.js`.

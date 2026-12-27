@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { Download, Flag, Palette } from 'lucide-react'
 import { Sheet } from '../components/ui/Sheet'
 import { PlayerAvatar } from '../components/ui/Primitives'
-import { formatDay } from '../lib/format'
+import { formatDay, formatPoints } from '../lib/format'
+import { HANDICAP, pointsFor } from '../lib/stats'
 
 const COLORS = ['#ec4899', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ef4444', '#14b8a6', '#f97316']
 
@@ -52,6 +53,14 @@ export function SettingsSheet({ open, onClose, players, seasons, updatePlayer, s
               </li>
             ))}
           </ul>
+          <div className="card-soft mt-2 px-3 py-2 text-[11px] text-text-muted">
+            <p className="font-medium text-text-secondary">Handicap fra {formatDay(HANDICAP.start)}</p>
+            {players.map((p) => {
+              const r = pointsFor(p.id, HANDICAP.start)
+              return <p key={p.id}>{p.name}: seier {formatPoints(r.win)} · AI-drap {formatPoints(r.aiKill)}</p>
+            })}
+            <p>Begge: uavgjort 0,5 · slått av AI −1</p>
+          </div>
           <button type="button" onClick={startNewSeason} className="btn btn-ghost btn-block btn-sm mt-2">Start ny sesong (nullstill til 0–0)</button>
           {active?.baseline && (active.baseline.player1 || active.baseline.player2) ? (
             <p className="mt-1 text-[11px] text-text-muted">Aktiv sesong starter med {active.baseline.player1}–{active.baseline.player2} fra notatblokk-tiden.</p>

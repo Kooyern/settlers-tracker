@@ -32,6 +32,15 @@ export const activeSeason = (seasons = DEFAULT_SEASONS) => seasons.find((s) => !
 
 export const POINTS = { win: 1, draw: 0.5, aiKill: 0.5, aiDeath: -1 }
 
+// Handicap: Espen (player2) earns more per win and AI kill. Applies to every match from the start of season 2.
+export const HANDICAP = { start: '2026-08-27', player2: { win: 1.5, aiKill: 1 } }
+
+/** Point rates for a player on a given match date. */
+export function pointsFor(playerId, date) {
+  const active = (date || '').slice(0, 10) >= HANDICAP.start
+  return active ? { ...POINTS, ...HANDICAP[playerId] } : POINTS
+}
+
 export const opponentOf = (playerId) => (playerId === 'player1' ? 'player2' : 'player1')
 
 export const hasDuration = (m) => Number(m?.duration) > 0
@@ -75,11 +84,12 @@ export function aiKills(match, playerId) {
 /** Points a player earned in a single match. */
 export function matchPoints(match, playerId) {
   const o = outcomeFor(match, playerId)
+  const rates = pointsFor(playerId, match?.date)
   let pts = 0
-  if (o === 'win') pts += POINTS.win
-  if (o === 'draw') pts += POINTS.draw
-  pts += validAiKills(match, playerId) * POINTS.aiKill
-  pts += aiDeaths(match, playerId) * POINTS.aiDeath
+  if (o === 'win') pts += rates.win
+  if (o === 'draw') pts += rates.draw
+  pts += validAiKills(match, playerId) * rates.aiKill
+  pts += aiDeaths(match, playerId) * rates.aiDeath
   return pts
 }
 
